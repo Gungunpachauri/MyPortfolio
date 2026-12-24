@@ -1,0 +1,1132 @@
+/* ---------- journey: one step at a time, the internship first ---------- */
+.step {
+  --edge: calc(max(0px, (100vw - 1360px) / 2) + 2.5rem);
+}
+.step h2 {
+  font-size: clamp(2.7rem, 5.6vw, 5.6rem);
+  line-height: 0.96;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.step-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.2rem;
+  font-size: 1.15rem;
+}
+.step-type b {
+  padding: 0.35rem 1rem;
+  border-radius: 99px;
+  background: var(--color-gold);
+  color: #14100a;
+  font-weight: 500;
+}
+.step-where {
+  margin-top: 1rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+}
+.step-line {
+  margin-top: 0.8rem;
+  max-width: 30rem;
+  font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+  line-height: 1.45;
+  color: rgb(243 239 232 / 0.85);
+}
+
+/* the internship: what I built there */
+.built {
+  display: grid;
+  gap: 0.9rem;
+}
+.built li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem 1rem;
+  border-radius: 22px;
+  color: #14100a;
+  background: #fff3dc;
+}
+.built li:nth-child(2) {
+  background: #ffdf9f;
+}
+.built li:nth-child(3) {
+  background: #ffc05f;
+}
+.built li:nth-child(4) {
+  background: #fb8c3f;
+}
+.built h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.built p {
+  font-size: 1.05rem;
+  line-height: 1.38;
+}
+.built .built-stack {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.built a {
+  align-self: flex-start;
+  padding: 0.3rem 0;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.figure {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.figure small {
+  font-size: 1.3rem;
+}
+
+/* the degree: the score, and a tiny working model of each subject */
+.degree {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: 28px;
+  background: #ffdf9f;
+  color: #14100a;
+}
+.degree ul {
+  display: contents;
+}
+.degree .figure {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.8rem;
+  padding: 0.6rem 0.9rem;
+  grid-column: span 2;
+  line-height: 0.85;
+}
+.degree .figure small {
+  padding-bottom: 0.2em;
+}
+.reel {
+  display: flex;
+  font-size: clamp(5rem, 8.6vw, 8.6rem);
+  letter-spacing: -0.05em;
+}
+.reel i {
+  height: 0.85em;
+  overflow: hidden;
+  font-style: normal;
+}
+.reel b {
+  display: block;
+  font-weight: 500;
+  transform: translateY(calc(var(--up) * -0.85em));
+}
+.reel u {
+  display: block;
+  height: 0.85em;
+  text-decoration: none;
+}
+.degree li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 0;
+  padding: 0.75rem 0.9rem 0.65rem;
+  border-radius: 16px;
+  background: #14100a;
+  color: #fff3dc;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.degree svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+  fill: #ffdf9f;
+}
+.degree .thin {
+  fill: none;
+  stroke: rgb(255 223 159 / 0.4);
+  stroke-width: 1.2;
+}
+.degree .hot {
+  fill: none;
+  stroke: #fb8c3f;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.degree .run,
+.degree .visit,
+.degree .load {
+  fill: #ff7a2a;
+}
+.degree .fit {
+  transform-origin: 60px 32px;
+  transform: rotate(-22deg);
+}
+
+.degree .sort {
+  stroke: #14100a;
+  stroke-width: 2;
+  transform: translateX(var(--x));
+}
+.degree .lid {
+  fill: #fb8c3f;
+}
+.degree .slot {
+  fill: rgb(255 223 159 / 0.2);
+}
+.degree .load {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+.run {
+  offset-rotate: 0deg;
+}
+
+/* the school: a blackboard, drawn in chalk */
+.board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2vw, 1.8rem);
+  border: 12px solid #a8683a;
+  border-bottom-width: 20px;
+  border-radius: 10px;
+  background:
+    radial-gradient(60% 40% at 75% 22%, rgb(255 255 255 / 0.07), transparent),
+    radial-gradient(50% 30% at 20% 75%, rgb(255 255 255 / 0.06), transparent),
+    #17281f;
+  color: #f2f0e6;
+}
+.board svg {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: #f2f0e6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.board .figure {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+.board .figure svg {
+  width: min(58%, 19rem);
+}
+.board .figure small {
+  font-weight: 400;
+}
+.board text {
+  font: 500 150px/1 var(--font-sans);
+  letter-spacing: -0.05em;
+}
+.chalk-fill {
+  fill: rgb(242 240 230 / 0.88);
+  stroke: none;
+}
+.chalk-line {
+  stroke-width: 2.5;
+  stroke-dasharray: 460;
+}
+.board ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 2vw, 2rem);
+  text-align: center;
+}
+.board li svg {
+  width: 100%;
+  margin-bottom: 0.8rem;
+}
+.board li b {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+.board li span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  white-space: nowrap;
+}
+.board sub {
+  font-size: 0.7em;
+}
+.board .blue {
+  stroke: #a9d8ff;
+}
+.board .pink {
+  stroke: #ffb3c4;
+}
+.board .gold {
+  stroke: #ffd685;
+}
+.board .run,
+.board .atom {
+  fill: #f2f0e6;
+  stroke: none;
+}
+.chalks {
+  position: absolute;
+  right: 8%;
+  bottom: -8px;
+  width: 3.2rem;
+  height: 8px;
+  border-radius: 3px;
+  background: #f2f0e6;
+  box-shadow: -4.2rem 0 #ffd685;
+}
+
+.draw {
+  stroke-dasharray: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-on] .draw {
+    animation: draw 0.6s calc(0.3s + var(--t)) ease-in-out both;
+  }
+  [data-on] .chalk-line {
+    animation: outline 1s 1s ease-in-out both;
+  }
+  [data-on] .chalk-fill {
+    animation: fade 0.5s 1.6s both;
+  }
+  [data-on] .atom {
+    animation: fade 0.3s calc(0.3s + var(--t)) both;
+  }
+  [data-on] .spin {
+    transform-origin: 75px 58px;
+    animation: spin 24s 3s linear infinite;
+  }
+  [data-on] .run {
+    animation: run var(--s) calc(1.4s + var(--t)) linear infinite both;
+  }
+  [data-on] .reel b {
+    animation: reel 1.3s calc(0.5s + var(--t)) var(--ease-out-expo) both;
+  }
+  [data-on] .fit {
+    animation: fit 4s 1.4s ease-in-out infinite both;
+  }
+  [data-on] .visit {
+    animation: visit 4s calc(1.4s + var(--t)) infinite both;
+  }
+  [data-on] .sort {
+    animation: sort 4.4s calc(1.4s + var(--t)) ease-in-out infinite both;
+  }
+  [data-on] .stack {
+    animation: stack 4s calc(1.4s + var(--t)) infinite both;
+  }
+  [data-on] .load {
+    animation: load 3.3s calc(1.4s + var(--t)) ease-in-out infinite both;
+  }
+}
+.path:not([data-live]) .step * {
+  animation-play-state: paused !important;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes outline {
+  from {
+    stroke-dashoffset: 460;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes run {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes reel {
+  from {
+    transform: none;
+  }
+}
+@keyframes fit {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+  35%,
+  80% {
+    transform: rotate(-22deg);
+  }
+}
+@keyframes visit {
+  0% {
+    opacity: 0;
+  }
+  5%,
+  35% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sort {
+  0%,
+  12%,
+  100% {
+    transform: none;
+  }
+  40%,
+  80% {
+    transform: translateX(var(--x));
+  }
+}
+@keyframes stack {
+  0% {
+    opacity: 0;
+    transform: translateY(-9px);
+  }
+  12%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes load {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  33%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* the paper, with its iceberg */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: clamp(1.5rem, 2.4vw, 2.2rem);
+  background: #fbf8f1;
+  color: #14100a;
+}
+.sheet-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 1.9vw, 1.75rem);
+  line-height: 1.15;
+}
+.sheet svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.sheet text {
+  font-size: 17px;
+  font-weight: 500;
+  fill: #14100a;
+}
+.sea {
+  fill: #f7dcae;
+}
+.tip {
+  fill: #fb8c3f;
+}
+.hidden-line {
+  fill: rgb(20 16 10 / 0.08);
+  stroke: rgb(20 16 10 / 0.45);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+}
+.hidden-fill {
+  fill: #14100a;
+}
+.waves path {
+  fill: none;
+  stroke: #14100a;
+  stroke-width: 3;
+}
+.sonar {
+  stroke: #fb8c3f;
+  stroke-width: 4;
+  opacity: 0;
+}
+.sheet .run,
+.found circle {
+  fill: #ff7a2a;
+}
+
+/* the medal */
+.medal {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.medal text {
+  font-size: 74px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  text-anchor: middle;
+  fill: #14100a;
+}
+.medal .small {
+  font-size: 27px;
+  letter-spacing: 0;
+}
+.leaf {
+  fill: #ffdf9f;
+}
+.shine {
+  fill: rgb(255 255 255 / 0.5);
+  opacity: 0;
+}
+.swing {
+  transform-origin: 180px -60px;
+}
+.bit {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* the certificates */
+.certs {
+  display: grid;
+  gap: 0.6rem;
+}
+.certs a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem 0.6rem 0.6rem;
+  border-radius: 16px;
+  background: #fff3dc;
+  color: #14100a;
+  font-size: 1rem;
+  line-height: 1.3;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.certs a:hover {
+  transform: translateX(-10px);
+}
+.certs b {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 500;
+}
+.course {
+  width: 3.5rem;
+  padding: 0.3rem;
+  border-radius: 10px;
+  background: #14100a;
+}
+.seal {
+  width: 2.9rem;
+  fill: none;
+  stroke: #14100a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.seal circle {
+  fill: #fb8c3f;
+  stroke-width: 0;
+}
+
+/* shared pieces of the small drawings */
+.built svg {
+  width: 100%;
+  height: var(--art, min(17svh, 8.6rem));
+  padding: 0.5rem;
+  border-radius: 14px;
+  background: #14100a;
+  overflow: hidden;
+}
+.built .paper,
+.course .paper {
+  fill: #fff3dc;
+}
+.built .warm,
+.course .warm {
+  fill: #ffb552;
+}
+.built .dusk {
+  fill: rgb(255 243 220 / 0.1);
+}
+.built .ink {
+  fill: none;
+  stroke: #14100a;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.built .line,
+.course .line {
+  fill: none;
+  stroke: rgb(255 243 220 / 0.4);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.built .hot,
+.course .hot,
+.course .pale {
+  fill: none;
+  stroke: #ff7a2a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.course .pale {
+  stroke: #fff3dc;
+}
+.built .run,
+.course .run,
+.course .visit {
+  fill: #ff7a2a;
+}
+.built text {
+  font-size: 11px;
+  font-weight: 500;
+  fill: #ffb98a;
+}
+.built .flash,
+.course .visit {
+  opacity: 0;
+}
+.built .ring {
+  fill: none;
+  stroke: #ff7a2a;
+  stroke-width: 2;
+  transform-origin: 42px 42px;
+}
+.built .star {
+  transform-origin: 42px 42px;
+}
+.built .shackle {
+  fill: none;
+  stroke: #fff3dc;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.built .tick {
+  stroke-width: 4.5;
+  stroke-dasharray: 1;
+}
+.vec {
+  transform-origin: 8px 42px;
+}
+.late {
+  transform: rotate(-32deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-on] .scan {
+    animation: scan 3.6s 1.4s ease-in-out infinite both;
+  }
+  [data-on] .pop,
+  [data-on] .snap {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop 4.6s calc(1.4s + var(--t)) var(--ease-out-expo) infinite both;
+  }
+  [data-on] .snap {
+    animation-name: snap;
+  }
+  [data-on] .flash {
+    animation: visit 3s calc(1.4s + var(--t)) infinite both;
+  }
+  [data-on] .ring {
+    animation: ring 2.4s 1.4s ease-out infinite both;
+  }
+  [data-on] .star {
+    animation: spin 9s 1.4s linear infinite;
+  }
+  [data-on] .shackle {
+    animation: shackle 4.8s 1.4s infinite both;
+  }
+  [data-on] .tick {
+    animation: tick 4.8s 1.4s infinite both;
+  }
+  [data-on] .bob {
+    animation: bob 5s 1.2s ease-in-out infinite alternate;
+  }
+  [data-on] .waves {
+    animation: waves 5s linear infinite;
+  }
+  [data-on] .sonar {
+    animation: sonar 2.2s 1.4s ease-in-out both;
+  }
+  [data-on] .hidden-fill {
+    animation: reveal 2.2s 1.4s ease-in-out both;
+  }
+  [data-on] .found {
+    animation: fade 0.5s 2.6s both;
+  }
+  [data-on] .found circle {
+    animation: visit 1.8s 3s infinite;
+  }
+  [data-on] .leaf {
+    animation: leaf 0.6s calc(1.2s + var(--t)) var(--ease-out-expo) both;
+  }
+  [data-on] .swing {
+    animation:
+      settle 3.2s 0.5s ease-in-out both,
+      sway 4.5s 3.7s ease-in-out infinite;
+  }
+  [data-on] .shine {
+    animation: shine 4.5s 2s infinite both;
+  }
+  [data-on] .bit {
+    animation: bit var(--s) calc(1.4s + var(--t)) linear infinite both;
+  }
+  [data-on] .seal {
+    animation: stamp 0.5s calc(1.5s + var(--t)) cubic-bezier(0.3, 0, 0.3, 1) both;
+  }
+  [data-on] .vec {
+    animation: vec 4s 1.4s ease-in-out infinite both;
+    --a: 14deg;
+    --b: -12deg;
+  }
+  [data-on] .late {
+    --a: -44deg;
+    --b: -20deg;
+  }
+  [data-on] .swap {
+    animation: swap 4s 1.4s ease-in-out infinite both;
+  }
+}
+@keyframes scan {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(64px);
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  14%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes snap {
+  0% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  14%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes ring {
+  from {
+    transform: scale(0.85);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes shackle {
+  0%,
+  8% {
+    transform: translateY(-9px);
+  }
+  20%,
+  88% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes tick {
+  0%,
+  22% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  36%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+  to {
+    transform: translateY(5px) rotate(1.4deg);
+  }
+}
+@keyframes waves {
+  to {
+    transform: translateX(80px);
+  }
+}
+@keyframes sonar {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(158px);
+  }
+}
+@keyframes reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes leaf {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes settle {
+  0% {
+    transform: rotate(16deg);
+  }
+  25% {
+    transform: rotate(-11deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes sway {
+  25% {
+    transform: rotate(2.2deg);
+  }
+  75% {
+    transform: rotate(-2.2deg);
+  }
+}
+@keyframes shine {
+  0% {
+    opacity: 1;
+    transform: translateX(-20px);
+  }
+  30%,
+  100% {
+    opacity: 1;
+    transform: translateX(280px);
+  }
+}
+@keyframes bit {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  10%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(430px) rotate(540deg);
+  }
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.6) rotate(-40deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.9) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vec {
+  0%,
+  100% {
+    transform: rotate(var(--a));
+  }
+  50% {
+    transform: rotate(var(--b));
+  }
+}
+@keyframes swap {
+  0%,
+  15%,
+  100% {
+    transform: none;
+  }
+  45%,
+  65% {
+    transform: translate(-19px, 19px);
+  }
+}
+
+@media (min-width: 900px) and (min-height: 560px) {
+  .path {
+    height: calc(100svh + var(--count) * 62svh);
+  }
+  .path-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .step {
+    position: absolute;
+    inset: 5rem var(--edge) 6.2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: 4rem;
+    visibility: hidden;
+    transition: visibility 0s 0.45s;
+  }
+  .step[data-on] {
+    visibility: visible;
+    transition: none;
+  }
+  .step[data-kind="internship"] {
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    gap: 1.5rem;
+    padding-top: clamp(0rem, 5svh, 3.5rem);
+  }
+  [data-kind="internship"] h2 {
+    max-width: 9em;
+    font-size: clamp(3.4rem, min(7.4vw, 13svh), 7.4rem);
+  }
+  .built {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .medal {
+    height: min(66svh, 32rem);
+  }
+  .thing:not(.medal, .certs) {
+    height: min(62svh, 30rem);
+  }
+  .degree {
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  }
+  .board li svg {
+    height: min(19svh, 10.8rem);
+  }
+  .sheet {
+    width: min(100%, 27rem);
+    margin-inline: auto;
+    rotate: 3deg;
+  }
+  .step-text > * {
+    opacity: 0;
+    transform: translateY(46px);
+    transition:
+      transform 0.35s,
+      opacity 0.3s;
+  }
+  .step[data-on] .step-text > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 0.9s calc(0.2s + var(--n, 0) * 0.07s) var(--ease-out-expo),
+      opacity 0.5s calc(0.2s + var(--n, 0) * 0.07s);
+  }
+  .step-text > :nth-child(2) {
+    --n: 1;
+  }
+  .step-text > :nth-child(n + 3) {
+    --n: 2;
+  }
+  /* things come out of the hole, wherever it is */
+  .thing,
+  .built li {
+    opacity: 0;
+    transform: translate(calc((var(--hx) - 70vw) * 0.8), calc((var(--hy) - 60vh) * 0.8)) rotate(-24deg) scale(0.05);
+    transition:
+      transform 0.4s cubic-bezier(0.6, 0, 0.9, 0.35),
+      opacity 0.15s 0.25s;
+  }
+  .step[data-on] .thing,
+  .step[data-on] .built li {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 1s calc(0.25s + var(--n, 0) * 0.1s) var(--ease-out-expo),
+      opacity 0.2s calc(0.25s + var(--n, 0) * 0.1s);
+  }
+  .built li:nth-child(2) {
+    --n: 1;
+  }
+  .built li:nth-child(3) {
+    --n: 2;
+  }
+  .built li:nth-child(4) {
+    --n: 3;
+  }
+  .path-nav {
+    position: absolute;
+    bottom: 1.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    padding: 0.35rem;
+    border-radius: 99px;
+    background: rgb(10 10 16 / 0.82);
+    border: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .path-nav button {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 99px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .path-nav button:hover {
+    color: var(--color-gold);
+  }
+  .path-nav [aria-current] {
+    background: var(--color-gold);
+    color: #14100a !important;
+  }
+}
+@media (min-width: 900px) and (max-height: 740px) {
+  .built .built-stack {
+    display: none;
+  }
+  .built {
+    --art: 9.5svh;
+  }
+  .step[data-kind="internship"] h2 {
+    font-size: clamp(2.6rem, 9svh, 4rem);
+  }
+  .built li {
+    gap: 0.35rem;
+    padding: 0.8rem 1rem;
+  }
+  .course {
+    width: 2.9rem;
+  }
+}
+@media (max-width: 899px), (max-height: 559px) {
+  .path {
+    padding: 7rem 1.25rem 0;
+  }
+  .path-pin {
+    display: grid;
+    gap: 6.5rem;
+  }
+  .step {
+    display: grid;
+    gap: 1.8rem;
+  }
+  .path-nav {
+    display: none;
+  }
+  .degree {
+    grid-template-columns: 1fr 1fr;
+  }
+  .degree li:last-child {
+    grid-column: span 2;
+  }
+  .degree svg {
+    min-height: 4.4rem;
+  }
+  .board {
+    gap: 2rem;
+  }
+  .board li b {
+    font-size: 1.05rem;
+  }
+  .medal {
+    max-width: 20rem;
+    margin-inline: auto;
+  }
+  .sheet svg {
+    min-height: 14rem;
+  }
+}

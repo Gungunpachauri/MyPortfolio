@@ -1,0 +1,421 @@
+/* ---------- about: one sentence, and every word does what it says ---------- */
+.about {
+  --em: min(29vw, 46svh, 100svh - 26rem);
+}
+:where(.about) .about-head {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+:where(.about) .about-head p {
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+}
+:where(.about) .about-head h2 {
+  margin-top: 0.5rem;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+:where(.about) .verb[data-word="see"] {
+  --c: #fff3dc;
+}
+:where(.about) .verb[data-word="read"] {
+  --c: #ffc96f;
+}
+:where(.about) .verb[data-word="talk"] {
+  --c: #ff9a4a;
+}
+:where(.about) .verb[data-word="act"] {
+  --c: #f5733f;
+}
+:where(.about) .big {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  height: 1em;
+  font-size: var(--em);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--c);
+  user-select: none;
+}
+:where(.about) .ch {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+}
+:where(.about) .proof {
+  font-size: clamp(1.1rem, 1.45vw, 1.3rem);
+  line-height: 1.45;
+}
+:where(.about) .tech-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--c);
+}
+:where(.about) .tech-name span {
+  padding: 0.2rem 0.8rem;
+  border-radius: 99px;
+  border: 1px solid currentColor;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+:where(.about) .about-head b {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.9rem;
+  border-radius: 99px;
+  background: var(--color-gold);
+  color: #14100a;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+:where(.about) .proof a {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+/* see */
+:where(.about) .eye {
+  width: 0.6em;
+  height: 0.6em;
+  margin: 0 0 -0.02em 0.035em;
+  overflow: visible;
+}
+:where(.about) .eye .letter {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 19;
+}
+:where(.about) .eye .white {
+  fill: #fff;
+}
+:where(.about) .eye .pupil {
+  fill: #14100a;
+}
+:where(.about) .eye .glint {
+  fill: #fff;
+}
+:where(.about) .eye .lid {
+  fill: var(--c);
+  transform: scaleY(0);
+  transform-origin: 50px 14px;
+}
+:where(.about) .spotted {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px rgb(0 0 0 / 0.7));
+  background:
+    linear-gradient(#fff 0 0) 0 0 / 26px 5px,
+    linear-gradient(#fff 0 0) 0 0 / 5px 26px,
+    linear-gradient(#fff 0 0) 100% 0 / 26px 5px,
+    linear-gradient(#fff 0 0) 100% 0 / 5px 26px,
+    linear-gradient(#fff 0 0) 0 100% / 26px 5px,
+    linear-gradient(#fff 0 0) 0 100% / 5px 26px,
+    linear-gradient(#fff 0 0) 100% 100% / 26px 5px,
+    linear-gradient(#fff 0 0) 100% 100% / 5px 26px;
+  background-repeat: no-repeat;
+}
+:where(.about) .verb[data-live] .spotted {
+  opacity: 1;
+  transition: opacity 0.4s 0.4s;
+}
+:where(.about) .spotted span {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  padding: 0.1rem 0.6rem;
+  border-radius: 7px;
+  background: #ff7a2a;
+  color: #14100a;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* read */
+:where(.about) .verb[data-word="read"] .ch b {
+  font-weight: inherit;
+}
+:where(.about) .verb[data-word="read"] .ch i {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font-style: normal;
+  font-size: 0.72em;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: rgb(255 201 111 / 0.42);
+  opacity: 0;
+}
+:where(.about) .verb[data-word="read"][data-live] .ch:not([data-clear]) b {
+  opacity: 0;
+}
+:where(.about) .verb[data-word="read"][data-live] .ch:not([data-clear]) i {
+  opacity: 1;
+}
+:where(.about) .beam-light {
+  position: absolute;
+  left: 0;
+  top: 2%;
+  bottom: -4%;
+  width: 5px;
+  margin-left: -2px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 0 26px 7px #ff9a3d;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* talk */
+:where(.about) .verb[data-word="talk"] .ch {
+  transform-origin: 50% 82%;
+}
+:where(.about) .voice {
+  align-self: center;
+  flex: 1;
+  min-width: 0;
+  margin-left: 0.18em;
+  letter-spacing: 0;
+}
+:where(.about) .voice p {
+  width: fit-content;
+  min-width: 5rem;
+  min-height: 3.6rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 26px 26px 26px 6px;
+  background: #fff3dc;
+  color: #14100a;
+  font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+  line-height: 1.25;
+  font-weight: 500;
+}
+:where(.about) .wave {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 7rem;
+  margin-top: 0.6rem;
+}
+:where(.about) .wave i {
+  width: 8px;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--c);
+  transform: scaleY(0.06);
+}
+
+/* act */
+:where(.about) .verb[data-word="act"] .ch {
+  cursor: grab;
+}
+:where(.about) .claw {
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+:where(.about) .verb[data-live] .claw {
+  opacity: 1;
+}
+:where(.about) .claw::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  bottom: 0;
+  width: 6px;
+  height: 100vh;
+  background: #cfc6b8;
+}
+:where(.about) .claw svg {
+  position: absolute;
+  left: -0.21em;
+  top: -4px;
+  width: 0.42em;
+  overflow: visible;
+  fill: #fff3dc;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.about) .claw .arm {
+  fill: none;
+  stroke: #cfc6b8;
+  stroke-width: 9;
+  transform-origin: 46px 14px;
+  transform: rotate(calc((1 - var(--grip, 0)) * 16deg));
+}
+:where(.about) .claw .arm.two {
+  transform-origin: 74px 14px;
+  transform: rotate(calc((1 - var(--grip, 0)) * -16deg));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.about) .verb[data-live] .lid {
+    animation: about-lid 3.7s infinite;
+  }
+}
+@keyframes about-lid {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(0);
+  }
+  95% {
+    transform: scaleY(1);
+  }
+}
+
+@media (min-width: 900px) and (min-height: 560px) {
+  .about {
+    --edge: calc(max(0px, (100vw - 1360px) / 2) + 2.5rem);
+    height: calc(100svh + var(--count) * 62svh);
+  }
+  :where(.about) .about-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  :where(.about) .about-head {
+    position: absolute;
+    left: var(--edge);
+    top: max(5.6rem, 13svh);
+  }
+  :where(.about) .verb {
+    position: absolute;
+    inset: 0;
+    padding-inline: var(--edge);
+    visibility: hidden;
+  }
+  :where(.about) .verb[data-on] {
+    visibility: visible;
+  }
+  :where(.about) .verb .big {
+    position: absolute;
+    left: calc(var(--edge) - 0.03em);
+    right: var(--edge);
+    bottom: 10.2rem;
+  }
+  :where(.about) .proof {
+    position: absolute;
+    left: var(--edge);
+    bottom: 2.4rem;
+    max-width: 31rem;
+  }
+  :where(.about) .about-nav {
+    position: absolute;
+    right: var(--edge);
+    bottom: 2.4rem;
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.35rem;
+    border-radius: 99px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background: rgb(11 10 16 / 0.85);
+  }
+  :where(.about) .about-nav button {
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 99px;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  :where(.about) .about-nav button:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  :where(.about) .about-nav button[aria-current] {
+    background: var(--color-gold);
+    color: #14100a;
+    font-weight: 500;
+  }
+}
+@media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  :where(.about) .verb[data-on] .big {
+    animation: about-arrive 0.7s var(--ease-out-expo);
+  }
+  :where(.about) .verb[data-on] .proof {
+    animation: about-arrive 0.7s 0.12s var(--ease-out-expo) both;
+  }
+}
+@keyframes about-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+@media (max-width: 899px), (max-height: 559px) {
+  .about {
+    --em: min(37vw, 60svh);
+    padding: 7rem 1.25rem 0;
+  }
+  :where(.about) .about-pin {
+    position: relative;
+  }
+  :where(.about) .verb {
+    padding: 2.2rem 0 3.4rem;
+  }
+  :where(.about) .proof {
+    margin-top: 1rem;
+    max-width: 30rem;
+  }
+  :where(.about) .about-nav {
+    display: none;
+  }
+  :where(.about) .verb[data-word="talk"] .big {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  :where(.about) .voice {
+    flex: 0 0 100%;
+    margin: 0.4rem 0 0;
+  }
+  :where(.about) .wave {
+    height: 3.6rem;
+  }
+}
+/* animations off: just the finished words */
+@media (prefers-reduced-motion: reduce) {
+  :where(.about) .verb .spotted,
+  :where(.about) .verb .claw,
+  :where(.about) .wave,
+  :where(.about) .verb[data-word="read"] .ch i {
+    display: none;
+  }
+  :where(.about) .verb[data-word="read"][data-live] .ch:not([data-clear]) b {
+    opacity: 1;
+  }
+  :where(.about) .verb[data-word="act"] .ch {
+    cursor: auto;
+  }
+}
+@media (max-width: 899px) {
+  :where(.about) .about-head b {
+    display: block;
+    width: fit-content;
+    margin: 0.6rem 0 0.9rem;
+  }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  :where(.about) .about-nav {
+    display: none;
+  }
+}

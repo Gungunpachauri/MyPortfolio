@@ -1,26 +1,453 @@
 @import "tailwindcss";
+@import "./replays.css";
+@import "./journey.css";
+@import "./skills.css";
+@import "./quests.css";
+@import "./about.css";
+@import "./talk.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-void: #030306;
+  --color-ink: #f3efe8;
+  --color-dim: #8f8a80;
+  --color-gold: #f4c27f;
+  --color-gold-soft: #ffe2b5;
+  --color-ember: #e8743a;
+  --font-sans: var(--font-inter-tight), "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  background: var(--color-void);
+  color: var(--color-ink);
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  overflow-x: clip;
+}
+::selection {
+  background: var(--color-gold);
+  color: #1b1206;
+}
+:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* anchors stop below the sticky bar */
+section[id] {
+  scroll-margin-top: 1rem;
+}
+section.work,
+section.path,
+section.skills {
+  scroll-margin-top: 0;
+}
+/* two star layers, drifting slower than the page */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.stars i {
+  position: absolute;
+  inset: 0 0 -60vh;
+  background: url("/space/stars-far.webp") 0 0 / 1000px;
+}
+.stars i + i {
+  inset: 0 0 -140vh;
+  background-image: url("/space/stars-near.webp");
+}
+
+/* ---------- the live black hole ---------- */
+.space {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -1;
+  background: url("/space/hole.webp") 50% 45% / cover;
+}
+.space canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+[data-hole="live"] .space canvas {
+  opacity: 1;
+}
+[data-hole="live"] .stars {
+  display: none;
+}
+
+/* ---------- first screen: gravity bends the name ---------- */
+.hero {
+  height: 165svh;
+}
+.hero-pin {
+  position: relative;
+  height: 100svh;
+}
+/* the engine redraws the same words in the same place, bent by the hole */
+[data-hole="live"] .name {
+  opacity: 0;
+}
+.inside-room {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50svh 1.25rem 4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: 100svh;
+  }
+  .space::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(3 3 6 / 0.72);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- my work: a list, and one card at a time ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: clamp(1.1rem, 2vw, 1.75rem);
+  border-radius: 28px;
+  background: var(--c);
+  color: #0c0a10;
 }
+.card-result {
+  font-size: clamp(2.7rem, 6.6vw, 6.4rem);
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.demo {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.demo-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #08080e;
+  color: var(--color-ink);
+  animation: demo-in 0.6s var(--ease-out-expo) both;
+}
+@keyframes demo-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+.tech {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(12 10 16 / 0.12);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.demo .rp-stage {
+  height: 100%;
+}
+.card-page {
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  min-height: min(30rem, 60svh);
+}
+.pick {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.42rem 0;
+  text-align: left;
+  cursor: pointer;
+  color: rgb(243 239 232 / 0.62);
+  transition:
+    color 0.3s,
+    transform 0.6s var(--ease-out-expo);
+}
+.pick:hover {
+  color: var(--color-ink);
+}
+.pick::before {
+  content: "";
+  position: absolute;
+  left: -1.6rem;
+  top: 50%;
+  width: 1.05rem;
+  height: 2px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.pick[aria-current] {
+  color: #fff;
+  transform: translateX(1.6rem);
+}
+.pick[aria-current]::before {
+  transform: none;
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  .work {
+    height: calc(100svh + var(--count) * 62svh);
+  }
+  .work-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5.5rem);
+    align-items: center;
+    padding-top: 4rem;
+  }
+  .cards {
+    position: relative;
+    height: min(44rem, 100svh - 7.5rem);
+  }
+  /* waiting cards sit inside the hole, tiny; the live one is thrown out of it */
+  .cards .card {
+    position: absolute;
+    inset: 0;
+    /* kept ready on the graphics chip, so a swap never has to be drawn first */
+    will-change: transform, opacity;
+    opacity: 0.001;
+    transform-origin: calc(var(--hx) * 1px) calc(var(--hy) * 1px);
+    transform: rotate(-38deg) scale(0.02);
+    transition:
+      transform 0.55s cubic-bezier(0.6, 0, 0.9, 0.35),
+      opacity 0.2s 0.35s;
+  }
+  .cards .card[data-on] {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 0.95s 0.22s var(--ease-out-expo),
+      opacity 0.25s 0.22s;
+  }
+}
+@media (max-height: 840px) {
+  .pick {
+    padding: 0.16rem 0;
+    font-size: 1rem;
+  }
+  .work-list {
+    margin-top: 0.9rem;
+  }
+  .work-list > div {
+    margin-bottom: 0.7rem;
+  }
+}
+@media (max-width: 899px), (max-height: 559px) {
+  .work-list {
+    display: none;
+  }
+  .cards {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .cards .card {
+    height: 49rem;
+  }
+}
+
+.quest {
+  position: relative;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.quest::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold) 50%, rgb(255 255 255 / 0.2) 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.8s var(--ease-out-expo);
+}
+.quest:hover::after,
+.quest:focus-within::after {
+  background-position: 0 0;
+}
+
+.fade-in {
+  animation: fade 0.7s both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- motion ----------
+   Only transform and opacity move, so the browser can run all of it off the
+   main thread. Scroll never waits for an animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .arrive {
+    animation: arrive 0.9s 0.1s var(--ease-out-expo) both;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(46px);
+    }
+  }
+  /* once a card has landed, its words settle one after another */
+  @media (min-width: 900px) and (min-height: 560px) {
+    .cards .card > * {
+      transform: translateY(70px);
+      transition: transform 0.2s 0.5s;
+    }
+    .cards .card[data-on] > * {
+      transform: none;
+      transition: transform 1s calc(0.4s + var(--n, 0) * 0.09s) var(--ease-out-expo);
+    }
+    .card > :nth-child(2) {
+      --n: 1;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .stars i {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      --d: -60vh;
+    }
+    .stars i + i {
+      --d: -140vh;
+    }
+    @keyframes drift {
+      to {
+        transform: translateY(var(--d));
+      }
+    }
+
+    .hero-text {
+      animation: away linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 45svh;
+    }
+    @keyframes away {
+      to {
+        opacity: 0;
+      }
+    }
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(90px);
+      }
+    }
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(10 10 16 / 0.55);
+  transition:
+    transform 0.5s var(--ease-out-expo),
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: rgb(244 194 127 / 0.6);
+}
+.btn-gold {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #1b1206;
+}
+.btn-gold:hover {
+  background: var(--color-gold-soft);
+}
+.btn-dark {
+  background: #0c0a10;
+  border-color: #0c0a10;
+  color: #fff;
+}
+.btn-line {
+  color: #0c0a10;
+  background: transparent;
+  border-color: rgb(12 10 16 / 0.55);
+}
+.card .btn:hover {
+  border-color: #0c0a10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.holo {
+  background: #08080e;
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  box-shadow: 0 0 90px -30px var(--c);
+}
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.22);
+  padding: 0.6rem 0;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.3s;
+}
+.field::placeholder {
+  color: #a39d92;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+
+

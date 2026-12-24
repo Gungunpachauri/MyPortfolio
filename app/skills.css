@@ -1,0 +1,181 @@
+/* ---------- skills: balls with real weight ---------- */
+.skills {
+  position: relative;
+  max-width: 1360px;
+  margin: 8rem auto 0;
+  padding: 0 1.25rem;
+}
+.skills h2 {
+  font-size: clamp(2.7rem, 5.6vw, 5.6rem);
+  line-height: 0.96;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+.skills-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+.skills-groups button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 99px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(10 10 16 / 0.7);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.skills-groups i {
+  box-shadow: 0 0 0 1.5px #14100a;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+.skills-groups button:hover {
+  border-color: var(--color-gold);
+}
+.skills-groups [aria-pressed="true"] {
+  background: #f3efe8;
+  color: #14100a;
+}
+.skills-info {
+  min-height: 9.5rem;
+  margin-top: 1.4rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+.skills-name {
+  font-size: 1.9rem;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--color-gold);
+}
+.skills-info ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+}
+.skills-info a {
+  display: inline-block;
+  padding: 0.15rem 0;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-underline-offset: 4px;
+}
+.skills-info a:hover {
+  color: var(--color-gold);
+}
+.skills-stage {
+  position: relative;
+  height: 46rem;
+  overflow: clip;
+  border-bottom: 2px solid rgb(244 194 127 / 0.45);
+}
+.skills-stage:not([data-ready]) {
+  visibility: hidden;
+}
+.ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c);
+  color: #14100a;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+  transition:
+    opacity 0.35s,
+    box-shadow 0.25s;
+}
+.ball span {
+  max-width: 88%;
+}
+.ball[data-lift] {
+  z-index: 1;
+}
+.ball[data-dim] {
+  opacity: 0.32;
+}
+.ball:hover,
+.ball[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 5px var(--c),
+    inset 0 0 0 8px #14100a;
+}
+[data-held] .ball {
+  cursor: grabbing;
+}
+.btn.skills-float {
+  margin: 0.5rem 0 0;
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .skills {
+    height: max(100svh, 40rem);
+    padding: 0 2.5rem;
+  }
+  .skills-stage {
+    position: absolute;
+    inset: 0 2.5rem 1.5rem;
+    height: auto;
+  }
+  /* the words sit above the stage, but only where there is something to press */
+  .skills-panel {
+    position: absolute;
+    z-index: 2;
+    top: 5.5rem;
+    left: 2.5rem;
+    width: 29rem;
+    pointer-events: none;
+  }
+  .skills-panel :is(button, a) {
+    pointer-events: auto;
+  }
+  .btn.skills-float {
+    position: absolute;
+    z-index: 2;
+    top: 6rem;
+    right: 2.5rem;
+    margin: 0;
+    background: #0a0a10;
+  }
+}
+@media (max-width: 899px) {
+  /* what you tapped stays in view while you look through the pile */
+  .skills-panel {
+    display: contents;
+  }
+  .skills-info {
+    min-height: 0;
+    margin-bottom: 1rem;
+  }
+  .skills-info[data-picked] {
+    position: sticky;
+    z-index: 3;
+    top: 4.6rem;
+    padding: 0.8rem 1rem;
+    border-radius: 16px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: #0a0a10;
+    font-size: 1.05rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn.skills-float {
+    display: none;
+  }
+}
