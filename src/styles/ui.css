@@ -1,0 +1,48 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(10 10 16 / 0.55);
+  transition:
+    transform 0.5s var(--ease-out-expo),
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: rgb(244 194 127 / 0.6);
+}
+.btn-gold {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #1b1206;
+}
+.btn-gold:hover {
+  background: var(--color-gold-soft);
+}
+.btn-dark {
+  background: #0c0a10;
+  border-color: #0c0a10;
+  color: #fff;
+}
+.btn-line {
+  color: #0c0a10;
+  background: transparent;
+  border-color: rgb(12 10 16 / 0.55);
+}
+.card .btn:hover {
+  border-color: #0c0a10;
+}
+
+.holo {
+  background: #08080e;
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  box-shadow: 0 0 90px -30px var(--c);
+}

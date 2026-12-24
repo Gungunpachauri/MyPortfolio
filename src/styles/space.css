@@ -1,0 +1,37 @@
+/* two star layers, drifting slower than the page */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.stars i {
+  position: absolute;
+  inset: 0 0 -60vh;
+  background: url("/space/stars-far.webp") 0 0 / 1000px;
+}
+.stars i + i {
+  inset: 0 0 -140vh;
+  background-image: url("/space/stars-near.webp");
+}
+
+/* ---------- the live black hole ---------- */
+.space {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -1;
+  background: url("/space/hole.webp") 50% 45% / cover;
+}
+.space canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+[data-hole="live"] .space canvas {
+  opacity: 1;
+}
+[data-hole="live"] .stars {
+  display: none;
+}

@@ -1,0 +1,266 @@
+/* ---------- ask: a hand of questions to throw into the hole ---------- */
+.twin {
+  position: relative;
+  max-width: 1360px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 7rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+}
+.twin-head {
+  text-shadow:
+    0 0 6px rgb(0 0 0 / 0.8),
+    0 0 22px #000;
+}
+.twin-head h2 {
+  font-size: clamp(2.7rem, 6vw, 6rem);
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+.twin-head p {
+  margin-top: 0.8rem;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+}
+.twin-hand {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin: auto 0;
+  padding: 2rem 0;
+}
+.twin-hand button,
+.thrown {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  color: #14100a;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  border-radius: 22px;
+}
+.twin-hand button {
+  width: 100%;
+  min-height: 11rem;
+  padding: 1.1rem;
+  background: var(--c);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+.twin-hand svg {
+  width: 1.9rem;
+  align-self: flex-end;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.thrown {
+  position: fixed;
+  z-index: 40;
+  min-height: 7rem;
+  padding: 1.1rem;
+  font-size: 1.35rem;
+  pointer-events: none;
+}
+.twin-talk {
+  flex: 1 1 0;
+  min-height: 18rem;
+  margin: 1.4rem 0;
+  max-width: 50rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+}
+.twin-q {
+  width: fit-content;
+  max-width: 90%;
+  margin: 2rem 0 1rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 20px 20px 20px 5px;
+  background: var(--color-gold);
+  color: #14100a;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.twin-q:first-child {
+  margin-top: 0;
+}
+.twin-a {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  white-space: pre-line;
+  text-shadow: 0 0 18px #000;
+}
+.twin-wait {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 3rem;
+}
+.twin-wait i {
+  width: 8px;
+  height: 100%;
+  border-radius: 9px;
+  background: #fb8c3f;
+  transform: scaleY(0.3);
+}
+.twin-error {
+  font-size: 1.2rem;
+  color: #ffb59c;
+}
+.twin-foot {
+  max-width: 50rem;
+}
+.twin-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.twin-more button {
+  min-height: 2.6rem;
+  padding: 0.3rem 1.1rem;
+  border-radius: 99px;
+  background: var(--c);
+  color: #14100a;
+  font-weight: 500;
+  cursor: pointer;
+}
+.twin-more button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.twin-more .twin-again {
+  background: rgb(11 10 16 / 0.8);
+  color: var(--color-ink);
+  border: 1px solid rgb(255 255 255 / 0.3);
+}
+.twin-bar {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 99px;
+  border: 2px solid rgb(255 255 255 / 0.25);
+  background: rgb(11 10 16 / 0.88);
+  transition: border-color 0.3s;
+}
+.twin-bar:focus-within {
+  border-color: var(--color-gold);
+}
+.twin-bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1.2rem;
+  background: none;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  outline: none;
+}
+.twin-bar input::placeholder {
+  color: #b5aea2;
+}
+.twin-bar button {
+  min-width: 6.5rem;
+  min-height: 3.4rem;
+  padding: 0 1.5rem;
+  border-radius: 99px;
+  background: var(--color-gold);
+  color: #14100a;
+  font-size: 1.15rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.twin-bar button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+@media (min-width: 900px) {
+  .twin {
+    height: 100svh;
+    min-height: 35rem;
+    padding: 6rem 2.5rem 2.2rem;
+  }
+  .twin[data-talking] h2 {
+    font-size: clamp(2rem, 2.8vw, 2.8rem);
+  }
+  .twin-more {
+    width: max-content;
+    max-width: min(60rem, 100vw - 5rem);
+  }
+  .twin-talk {
+    max-width: 47rem;
+    min-height: 0;
+  }
+  /* held like a hand of cards */
+  .twin-hand {
+    display: flex;
+    gap: 0;
+    padding: 1.5rem 0 0 2.6rem;
+  }
+  .twin-hand li {
+    --t: calc(var(--i) - 1.5);
+    flex: 0 0 auto;
+    width: clamp(11rem, 26svh, 14.5rem);
+    margin-right: -1.6rem;
+    transform-origin: 50% 160%;
+    transform: rotate(calc(var(--t) * 6deg)) translateY(calc(var(--t) * var(--t) * 5px));
+  }
+  .twin-hand button {
+    height: clamp(14rem, 36svh, 19rem);
+    padding: 1.3rem;
+    font-size: clamp(1.35rem, 2.9svh, 1.65rem);
+    box-shadow: -14px 0 26px -16px rgb(0 0 0 / 0.75);
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .twin-hand button:hover,
+  .twin-hand button:focus-visible {
+    transform: translateY(-34px) scale(1.05);
+  }
+  .twin-hand li:hover,
+  .twin-hand li:focus-within {
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .twin-hand li {
+    animation: twin-deal 0.8s calc(var(--i) * 0.08s) var(--ease-out-expo) backwards;
+  }
+  .twin[data-seen] .twin-hand button:not(:hover, :focus-visible) {
+    animation: twin-breathe 2.8s calc(var(--i) * -0.7s) ease-in-out infinite;
+  }
+  .twin-a span {
+    animation: twin-say 0.5s var(--ease-out-expo) both;
+  }
+  .twin-wait i {
+    animation: twin-think 0.8s calc(var(--i) * -0.13s) ease-in-out infinite alternate;
+  }
+}
+@keyframes twin-deal {
+  from {
+    opacity: 0;
+    transform: translateY(60vh) rotate(24deg);
+  }
+}
+@keyframes twin-breathe {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes twin-say {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes twin-think {
+  to {
+    transform: scaleY(1);
+  }
+}

@@ -1,0 +1,50 @@
+@theme {
+  --color-void: #030306;
+  --color-ink: #f3efe8;
+  --color-dim: #8f8a80;
+  --color-gold: #f4c27f;
+  --color-gold-soft: #ffe2b5;
+  --color-ember: #e8743a;
+  --font-sans: var(--font-inter-tight), "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-void);
+  color: var(--color-ink);
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  overflow-x: clip;
+}
+::selection {
+  background: var(--color-gold);
+  color: #1b1206;
+}
+:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* anchors stop below the sticky bar */
+section[id] {
+  scroll-margin-top: 1rem;
+}
+section.work,
+section.path,
+section.skills {
+  scroll-margin-top: 0;
+}

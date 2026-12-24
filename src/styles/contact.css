@@ -1,0 +1,347 @@
+/* ---------- contact: a postcard ---------- */
+.post {
+  max-width: 1360px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 51svh 1.25rem 3rem;
+}
+.post h2 {
+  font-size: clamp(4rem, min(9vw, 15svh), 8.6rem);
+  line-height: 0.86;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+.post h2 span {
+  display: inline-block;
+  margin-right: 0.22em;
+}
+.post h2 i {
+  display: inline-block;
+  font-style: normal;
+}
+.post-status {
+  margin-top: 1.2rem;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+}
+.post-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+.post-links > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding: 0 1.2rem;
+  border-radius: 99px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(11 10 16 / 0.7);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.post-links > :first-child {
+  min-width: 17.5rem;
+  justify-content: center;
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #14100a;
+  font-weight: 500;
+}
+.post-links > :hover {
+  background: #fff3dc;
+  color: #14100a;
+}
+.post-hold {
+  position: relative;
+  margin-top: 2.5rem;
+  perspective: 1200px;
+}
+.post-card {
+  position: relative;
+  border-radius: 14px;
+  background: #fff3dc;
+  color: #14100a;
+  box-shadow: 0 40px 80px -30px #000;
+}
+.post-float {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s ease-out;
+}
+.post-card form {
+  display: grid;
+  padding: 1.2rem;
+  gap: 1.2rem;
+}
+.post-card[data-state="sent"] form {
+  visibility: hidden;
+}
+.post-openers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.post-openers button {
+  min-height: 2.3rem;
+  padding: 0 0.9rem;
+  border-radius: 99px;
+  background: #ffc96f;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.post-openers button:hover {
+  background: #fb8c3f;
+}
+.post-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.post-message textarea {
+  flex: 1;
+  min-height: 12.5rem;
+  resize: none;
+  outline: none;
+  color: #14100a;
+  font-size: 1.35rem;
+  line-height: 2.5rem;
+  background: repeating-linear-gradient(transparent 0 calc(2.5rem - 1px), rgb(20 16 10 / 0.22) calc(2.5rem - 1px) 2.5rem) local;
+}
+.post-message textarea:focus {
+  background-image: repeating-linear-gradient(transparent 0 calc(2.5rem - 2px), #e0581f calc(2.5rem - 2px) 2.5rem);
+}
+.post-card ::placeholder {
+  color: rgb(20 16 10 / 0.62);
+}
+.post-address {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.post-to {
+  margin-top: auto;
+  font-size: 1.35rem;
+}
+.post-to b {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 400;
+  font-style: italic;
+}
+.post-address input:not(.post-trap) {
+  width: 100%;
+  padding: 0.55rem 0;
+  border-bottom: 2px solid rgb(20 16 10 / 0.35);
+  font-size: 1.2rem;
+  color: #14100a;
+  background: none;
+  outline: none;
+  color-scheme: light;
+}
+.post-address input:focus {
+  border-color: #e0581f;
+}
+.post-trap {
+  position: absolute;
+  left: -9999px;
+}
+.post-address button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 3.5rem;
+  margin-top: 0.7rem;
+  border-radius: 99px;
+  background: #14100a;
+  color: #fff3dc;
+  font-size: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.post-address button svg {
+  width: 1.7rem;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.post-address button:hover svg {
+  transform: translate(8px, -4px) rotate(-14deg);
+}
+.post svg .a {
+  fill: #fff3dc;
+}
+.post svg .b {
+  fill: #fb8c3f;
+}
+.post-stamp {
+  position: relative;
+  align-self: flex-end;
+  width: 6.2rem;
+  padding: 7px;
+  background: radial-gradient(circle at 5px 5px, #fff3dc 3.5px, #fb8c3f 4px) -5px -5px / 10px 10px;
+  transform: rotate(4deg);
+}
+.post-stamp svg {
+  display: block;
+  width: 100%;
+}
+.post-stamp ellipse,
+.post-stamp .ring,
+.post-stamp .front {
+  fill: none;
+  stroke: #ffc05f;
+  stroke-width: 4;
+}
+.post-stamp .dash {
+  stroke: #fb6a2a;
+  stroke-width: 3;
+  stroke-dasharray: 16 9;
+}
+.post-stamp .front {
+  stroke: #fff3dc;
+  stroke-linecap: round;
+}
+.post-stamp .mark {
+  position: absolute;
+  right: 52%;
+  top: 34%;
+  width: 9rem;
+  fill: none;
+  stroke: rgb(20 16 10 / 0.55);
+  stroke-width: 2.5;
+  transform: rotate(-9deg);
+}
+.post-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  font-size: 1.35rem;
+}
+.post-done .post-stamp {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+}
+.post-done p {
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.post-done button {
+  min-height: 3.2rem;
+  padding: 0 1.5rem;
+  border-radius: 99px;
+  background: #14100a;
+  color: #fff3dc;
+  font-size: 1.15rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.post-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 13rem;
+  opacity: 0;
+  pointer-events: none;
+}
+.post-plane svg {
+  width: 100%;
+  overflow: visible;
+}
+.post-note {
+  min-height: 3.4rem;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+.post-note[data-quiet] {
+  opacity: 0;
+}
+
+@media (min-width: 1000px) and (min-height: 600px) {
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    height: 100svh;
+    padding: 5rem 2.5rem 2rem;
+  }
+  .post-side {
+    align-self: end;
+    padding-bottom: 1.6rem;
+  }
+  .post-hold {
+    align-self: center;
+    margin-top: 2.6rem;
+  }
+  .post-card form {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    height: min(31rem, 100svh - 13rem);
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+  .post-address {
+    padding-left: 1.5rem;
+    border-left: 2px solid rgb(20 16 10 / 0.18);
+  }
+  .post-message textarea {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .post[data-seen] h2 i {
+    animation: post-wave 3.4s calc(var(--i) * 0.09s) ease-in-out infinite;
+  }
+  .post[data-seen] .post-float {
+    animation: post-float 5s ease-in-out infinite;
+  }
+  .post[data-seen] .post-stamp .dash {
+    animation: post-spin 1.4s linear infinite;
+  }
+  .post:not([data-seen]) .post-stamp .mark {
+    opacity: 0;
+  }
+  .post[data-seen] .post-stamp .mark {
+    animation: post-stamp 0.5s 0.9s cubic-bezier(0.3, 0, 0.3, 1) both;
+  }
+}
+@keyframes post-wave {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateY(-0.16em) rotate(-6deg);
+  }
+  24% {
+    transform: translateY(0.03em) rotate(3deg);
+  }
+}
+@keyframes post-float {
+  50% {
+    translate: 0 -12px;
+  }
+}
+@keyframes post-spin {
+  to {
+    stroke-dashoffset: -25;
+  }
+}
+@keyframes post-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-20deg) scale(2.4);
+  }
+}

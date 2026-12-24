@@ -1,0 +1,73 @@
+.fade-in {
+  animation: fade 0.7s both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- motion ----------
+   Only transform and opacity move, so the browser can run all of it off the
+   main thread. Scroll never waits for an animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .arrive {
+    animation: arrive 0.9s 0.1s var(--ease-out-expo) both;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(46px);
+    }
+  }
+  /* once a card has landed, its words settle one after another */
+  @media (min-width: 900px) and (min-height: 560px) {
+    .cards .card > * {
+      transform: translateY(70px);
+      transition: transform 0.2s 0.5s;
+    }
+    .cards .card[data-on] > * {
+      transform: none;
+      transition: transform 1s calc(0.4s + var(--n, 0) * 0.09s) var(--ease-out-expo);
+    }
+    .card > :nth-child(2) {
+      --n: 1;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .stars i {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      --d: -60vh;
+    }
+    .stars i + i {
+      --d: -140vh;
+    }
+    @keyframes drift {
+      to {
+        transform: translateY(var(--d));
+      }
+    }
+
+    .hero-text {
+      animation: away linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 45svh;
+    }
+    @keyframes away {
+      to {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

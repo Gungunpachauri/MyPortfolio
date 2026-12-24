@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Later files win over earlier ones, so keep this order. */
+/* sections */
+@import "../styles/replays.css";
+@import "../styles/journey.css";
+@import "../styles/skills.css";
+@import "../styles/quests.css";
+@import "../styles/about.css";
+@import "../styles/ask.css";
+@import "../styles/contact.css";
+
+/* shared */
+@import "../styles/base.css";
+@import "../styles/space.css";
+@import "../styles/hero.css";
+@import "../styles/work.css";
+@import "../styles/motion.css";
+@import "../styles/ui.css";

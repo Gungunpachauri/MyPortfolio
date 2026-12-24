@@ -1,0 +1,35 @@
+export const quests: { name: string; kind: string; short: string; text: string; stack: string[]; live?: string; code: string }[] = [
+  {
+    name: "Elevatr",
+    short: "Pitch your startup and get noticed",
+    kind: "Web platform",
+    text: "A Next.js 15 platform where founders submit startup ideas for pitch competitions, browse other pitches and get noticed.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind"],
+    live: "https://elevatr-six.vercel.app",
+    code: "https://github.com/Gungunpachauri/Elevatr",
+  },
+  {
+    name: "AfterThought",
+    short: "Sticky notes for ChatGPT answers",
+    kind: "Browser extension",
+    text: "A Manifest V3 Chrome extension for attaching categorised notes to parts of ChatGPT responses, with flashcards, search and Markdown or Anki export.",
+    stack: ["JavaScript", "Chrome APIs"],
+    code: "https://github.com/Gungunpachauri/afterthought",
+  },
+  {
+    name: "Churn prediction",
+    short: "Spots customers about to leave",
+    kind: "MLOps pipeline",
+    text: "An end-to-end MLOps pipeline that predicts telecom churn and turns risk scores into who to save, what to do and what it's worth.",
+    stack: ["Python", "Docker", "Next.js", "Node.js"],
+    code: "https://github.com/Gungunpachauri/customer-churn-mlops-pipeline",
+  },
+  {
+    name: "Multi-agent system",
+    short: "AI agents working as a team",
+    kind: "Agents",
+    text: "A multi-agent AI system built on Google's Agent Development Kit.",
+    stack: ["Python", "Google ADK", "LLMs"],
+    code: "https://github.com/Gungunpachauri/Multi-Agent-AI-System-Using-Google-ADK",
+  },
+];

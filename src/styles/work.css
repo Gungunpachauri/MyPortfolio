@@ -1,0 +1,153 @@
+/* ---------- my work: a list, and one card at a time ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: clamp(1.1rem, 2vw, 1.75rem);
+  border-radius: 28px;
+  background: var(--c);
+  color: #0c0a10;
+}
+.card-result {
+  font-size: clamp(2.7rem, 6.6vw, 6.4rem);
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.demo {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.demo-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #08080e;
+  color: var(--color-ink);
+  animation: demo-in 0.6s var(--ease-out-expo) both;
+}
+@keyframes demo-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+.tech {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(12 10 16 / 0.12);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.demo .rp-stage {
+  height: 100%;
+}
+.card-page {
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  min-height: min(30rem, 60svh);
+}
+.pick {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.42rem 0;
+  text-align: left;
+  cursor: pointer;
+  color: rgb(243 239 232 / 0.62);
+  transition:
+    color 0.3s,
+    transform 0.6s var(--ease-out-expo);
+}
+.pick:hover {
+  color: var(--color-ink);
+}
+.pick::before {
+  content: "";
+  position: absolute;
+  left: -1.6rem;
+  top: 50%;
+  width: 1.05rem;
+  height: 2px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.pick[aria-current] {
+  color: #fff;
+  transform: translateX(1.6rem);
+}
+.pick[aria-current]::before {
+  transform: none;
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  .work {
+    height: calc(100svh + var(--count) * 62svh);
+  }
+  .work-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5.5rem);
+    align-items: center;
+    padding-top: 4rem;
+  }
+  .cards {
+    position: relative;
+    height: min(44rem, 100svh - 7.5rem);
+  }
+  /* waiting cards sit inside the hole, tiny; the live one is thrown out of it */
+  .cards .card {
+    position: absolute;
+    inset: 0;
+    /* kept ready on the graphics chip, so a swap never has to be drawn first */
+    will-change: transform, opacity;
+    opacity: 0.001;
+    transform-origin: calc(var(--hx) * 1px) calc(var(--hy) * 1px);
+    transform: rotate(-38deg) scale(0.02);
+    transition:
+      transform 0.55s cubic-bezier(0.6, 0, 0.9, 0.35),
+      opacity 0.2s 0.35s;
+  }
+  .cards .card[data-on] {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 0.95s 0.22s var(--ease-out-expo),
+      opacity 0.25s 0.22s;
+  }
+}
+@media (max-height: 840px) {
+  .pick {
+    padding: 0.16rem 0;
+    font-size: 1rem;
+  }
+  .work-list {
+    margin-top: 0.9rem;
+  }
+  .work-list > div {
+    margin-bottom: 0.7rem;
+  }
+}
+@media (max-width: 899px), (max-height: 559px) {
+  .work-list {
+    display: none;
+  }
+  .cards {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .cards .card {
+    height: 49rem;
+  }
+}

@@ -1,0 +1,24 @@
+/* ---------- first screen: gravity bends the name ---------- */
+.hero {
+  height: 165svh;
+}
+.hero-pin {
+  position: relative;
+  height: 100svh;
+}
+/* the engine redraws the same words in the same place, bent by the hole */
+[data-hole="live"] .name {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: 100svh;
+  }
+  .space::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(3 3 6 / 0.72);
+  }
+}
